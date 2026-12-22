@@ -113,19 +113,20 @@ Graph API returns all timestamps in UTC. **Convert to NZ local time for display*
 
 ## Cross-machine config
 
-Your client ID and tenant ID live in the private repo \personal-credentials\.
+Your client ID and tenant ID live in the private repo `personal-credentials`.
 On a new machine:
 
-\\\ash
+```bash
 gh repo clone w21180239/personal-credentials ~/tools/personal-credentials
 outlook-auth setup symlink ~/tools/personal-credentials/outlook/config.json
 outlook-auth login
-\\\
+```
 
 Or skip the symlink and use environment variables instead:
 
-\\\ash
+```bash
 export AZURE_CLIENT_ID=967ca7bb-f8f0-40fb-a405-4e1c2666d00d
 export AZURE_TENANT_ID=consumers
-\\\
+```
+
 Environment variables override any file config.
