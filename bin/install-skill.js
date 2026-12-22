@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const SKILLS_DIR = path.join(__dirname, '..', 'skills');
 const SKILL_FILE = path.join(SKILLS_DIR, 'SKILL.md');
-const REF_DIR = path.join(SKILLS_DIR, 'references');
+const SUBDIRS = ['scripts', 'references'];
 
 const args = process.argv.slice(2);
 const command = args[0];
@@ -25,11 +25,12 @@ After install, use 'outlook-auth' for authentication management.
   process.exit(0);
 }
 
-// Read skill template and inject absolute reference paths
-let skillContent = fs.readFileSync(SKILL_FILE, 'utf-8');
+const realpath = (p) => {
+  try { return fs.realpathSync(p); } catch { return null; }
+};
 
-// Replace the reference file resolution section with baked-in absolute paths
-skillContent = skillContent.replace(
+// Skill template with the installed references' absolute paths baked in
+const renderSkill = (REF_DIR) => fs.readFileSync(SKILL_FILE, 'utf-8').replace(
   /## Reference Files[\s\S]*?URL-encode/,
   `## Reference Files
 
@@ -112,9 +113,22 @@ if (targets.length === 0) {
 
 for (const target of targets) {
   const skillDir = path.join(target, 'outlook');
-  fs.mkdirSync(skillDir, { recursive: true });
   const dest = path.join(skillDir, 'SKILL.md');
-  fs.writeFileSync(dest, skillContent);
+  // A skill linked to this checkout is already current; writing would follow the link into the source.
+  if (realpath(dest) === realpath(SKILL_FILE)) {
+    console.log(`Skill already linked to this checkout: ${skillDir}`);
+    continue;
+  }
+  fs.mkdirSync(skillDir, { recursive: true });
+  for (const sub of SUBDIRS) {
+    const from = path.join(SKILLS_DIR, sub);
+    const to = path.join(skillDir, sub);
+    if (realpath(to) === realpath(from)) continue;
+    fs.cpSync(from, to, { recursive: true, filter: (p) => path.basename(p) !== '__pycache__' });
+  }
+  // Replace a symlink (e.g. a dangling one) instead of writing through it.
+  if (fs.lstatSync(dest, { throwIfNoEntry: false })?.isSymbolicLink()) fs.unlinkSync(dest);
+  fs.writeFileSync(dest, renderSkill(path.join(skillDir, 'references')));
   console.log(`Skill installed to ${dest}`);
 }
 

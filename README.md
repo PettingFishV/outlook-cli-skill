@@ -192,7 +192,8 @@ Environment variables override `~/.outlook-auth/config.json`.
 ```bash
 git clone https://github.com/w21180239/outlook-cli-skill.git
 cd outlook-cli-skill
-./install.sh
+cd cli && npm install && npm run build && npm link && cd ..
+node bin/install-skill.js install
 ```
 
 </details>

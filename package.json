@@ -14,6 +14,9 @@
   "files": [
     "cli/dist/",
     "skills/",
+    "!skills/**/*.local.*",
+    "!skills/**/__pycache__",
+    "!skills/scripts/test_*.py",
     "bin/",
     "LICENSE",
     "README.md",
