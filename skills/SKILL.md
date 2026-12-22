@@ -84,7 +84,7 @@ outlook-auth api GET '<nextLink-path-after-/me>'
 ## High-Stakes Actions (confirm with user first)
 
 - Sending emails (send, reply, reply all, forward)
-- Scheduling a send (goes out unattended; see `references/outlook-email.md` §17)
+- Scheduling a send (goes out unattended; see `references/outlook-email.md` §12)
 - Deleting emails or rules
 - Creating inbox rules
 
@@ -118,6 +118,7 @@ On a new machine:
 
 ```bash
 gh repo clone w21180239/personal-credentials ~/tools/personal-credentials
+npm --prefix ~/tools/outlook-cli-skill run build   # if `setup` is unknown (stale dist)
 outlook-auth setup symlink ~/tools/personal-credentials/outlook/config.json
 outlook-auth login
 ```

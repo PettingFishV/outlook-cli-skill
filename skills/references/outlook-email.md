@@ -1,6 +1,6 @@
 # Outlook Email Operations
 
-15 operations for managing emails. All commands use `outlook-auth api` which handles token, base URL (`/me`), and headers automatically.
+Operations for managing emails. All commands use `outlook-auth api` which handles token, base URL (`/me`), and headers automatically.
 
 ---
 
