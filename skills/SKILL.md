@@ -117,7 +117,7 @@ Your client ID and tenant ID live in the private repo `personal-credentials`.
 On a new machine:
 
 ```bash
-gh repo clone w21180239/personal-credentials ~/tools/personal-credentials
+gh repo clone PettingFishV/personal-credentials ~/tools/personal-credentials
 npm --prefix ~/tools/outlook-cli-skill run build   # if `setup` is unknown (stale dist)
 outlook-auth setup symlink ~/tools/personal-credentials/outlook/config.json
 outlook-auth login

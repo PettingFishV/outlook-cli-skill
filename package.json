@@ -40,7 +40,7 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/w21180239/outlook-cli-skill.git"
+    "url": "https://github.com/PettingFishV/outlook-cli-skill.git"
   },
   "devDependencies": {
     "typescript": "^5.7.0",

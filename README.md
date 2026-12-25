@@ -190,7 +190,7 @@ Environment variables override `~/.outlook-auth/config.json`.
 <summary><b>Alternative: Clone Install</b></summary>
 
 ```bash
-git clone https://github.com/w21180239/outlook-cli-skill.git
+git clone https://github.com/PettingFishV/outlook-cli-skill.git
 cd outlook-cli-skill
 cd cli && npm install && npm run build && npm link && cd ..
 node bin/install-skill.js install
@@ -202,7 +202,7 @@ node bin/install-skill.js install
 
 ## See Also
 
-**[mcp-outlook-lite](https://github.com/w21180239/mcp-outlook-lite)** — Full-featured Outlook MCP server by the same author. 46 tools covering email, calendar, attachments, SharePoint, and rules. Best for MCP-compatible clients (Claude Desktop, Cursor) that need calendar and document parsing capabilities.
+**[mcp-outlook-lite](https://github.com/PettingFishV/mcp-outlook-lite)** — Full-featured Outlook MCP server by the same author. 46 tools covering email, calendar, attachments, SharePoint, and rules. Best for MCP-compatible clients (Claude Desktop, Cursor) that need calendar and document parsing capabilities.
 
 | | outlook-cli-skill | mcp-outlook-lite |
 |---|---|---|

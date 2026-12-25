@@ -134,7 +134,7 @@ for (const target of targets) {
 
 console.log('');
 console.log('Next steps:');
-console.log('  1. Set up Azure App (see https://github.com/w21180239/outlook-cli-skill#azure-app-setup)');
+console.log('  1. Set up Azure App (see https://github.com/PettingFishV/outlook-cli-skill#azure-app-setup)');
 console.log('  2. outlook-auth config set clientId <your-id> tenantId <your-id>');
 console.log('  3. outlook-auth login');
 console.log('  4. outlook-auth status');
